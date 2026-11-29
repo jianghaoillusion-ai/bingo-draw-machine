@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開獎機後台登入</title>
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body class="login">
+<main class="card">
+  <h1>開獎機後台</h1>
+  <a id="sso" class="btn primary" href="/sso/start" hidden>用公司帳號登入</a>
+  <a id="google" class="btn primary" href="/auth/google" hidden>用 Google 帳號登入</a>
+  <form id="pw" hidden>
+    <input id="password" type="password" placeholder="密碼" autocomplete="current-password" required>
+    <button class="btn primary">登入</button>
+  </form>
+  <p id="msg" class="error" hidden></p>
+</main>
+<script src="/login.js"></script>
+</body>
+</html>

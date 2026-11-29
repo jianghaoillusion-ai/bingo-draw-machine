@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開獎機後台</title>
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<header>
+  <h1>開獎機後台</h1>
+  <span id="screens" class="pill"></span>
+  <span id="smooth" class="pill" hidden></span>
+  <a class="btn" href="/screen" target="_blank" rel="noopener">開啟大螢幕</a>
+  <span class="grow"></span>
+  <span id="me"></span>
+  <button id="logout" class="btn">登出</button>
+</header>
+
+<main>
+  <section class="live">
+    <div class="latest"><span id="latest">–</span></div>
+    <p id="count" class="count"></p>
+    <button id="draw" class="btn primary big">開球</button>
+    <div id="notice" class="notice" hidden>
+      <span id="noticeText"></span>
+      <button id="noticeAction" class="btn"></button>
+    </div>
+    <p id="next" class="next" hidden></p>
+    <ol id="drawn" class="drawn"></ol>
+    <button id="undo" class="btn">撤回上一顆</button>
+  </section>
+
+  <section class="settings">
+    <form id="config">
+      <fieldset id="fields">
+        <h2>設定</h2>
+        <div class="row">
+          <label>號碼 <input id="min" type="number" min="1" max="98" required> ～ <input id="max" type="number" min="2" max="99" required></label>
+        </div>
+        <div class="row seg">
+          <label><input type="radio" name="mode" value="random"> 隨機</label>
+          <label><input type="radio" name="mode" value="scripted"> 排定</label>
+        </div>
+        <div id="queue" class="cells" hidden></div>
+        <input id="title" type="text" maxlength="60" placeholder="活動標題">
+        <div class="row">
+          <label class="btn">選擇 Logo<input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
+          <img id="logoPreview" alt="" hidden>
+          <button id="logoClear" type="button" class="btn" hidden>移除</button>
+        </div>
+        <div class="row seg">
+          <label><input type="radio" name="style" value="A"> A 水晶球</label>
+          <label><input type="radio" name="style" value="B"> B 搖獎籠</label>
+          <label><input type="radio" name="style" value="C"> C 氣流筒</label>
+        </div>
+        <label class="row"><input id="sound" type="checkbox"> 音效</label>
+        <button class="btn primary">儲存設定</button>
+      </fieldset>
+      <p id="configMsg" class="error" hidden></p>
+    </form>
+
+    <div class="reset">
+      <button id="reset" class="btn danger">整場清空</button>
+      <span id="resetConfirm" hidden>
+        確定清空所有已開號碼？
+        <button id="resetYes" class="btn danger">清空</button>
+        <button id="resetNo" class="btn">取消</button>
+      </span>
+    </div>
+
+    <div id="allowBox" hidden>
+      <h2>可登入名單</h2>
+      <ul id="allowList" class="allow"></ul>
+      <form id="allowForm" class="row">
+        <input id="allowEmail" type="email" placeholder="同事的 Google 帳號" required>
+        <button class="btn">加入</button>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="/admin.js"></script>
+</body>
+</html>

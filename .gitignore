@@ -1,0 +1,8 @@
+node_modules/
+.env
+.dev.vars
+*.db
+*.db-*
+data/
+e2e/out/
+.DS_Store
