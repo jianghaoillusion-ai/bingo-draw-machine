@@ -20,9 +20,16 @@ NODE_ENV=development OPEN_ADMIN=1 node src/server.js
 ## 測試
 
 ```bash
-node --test                 # 規則、存檔、伺服器
-node e2e/live-flow.mjs      # 後台＋大螢幕整個流程（先啟動伺服器）
-node e2e/shots.mjs          # 六種螢幕尺寸截圖，輸出到 e2e/out/（e2e 需要另外安裝 Playwright）
+node --test                 # 規則、存檔、伺服器（不用安裝任何套件）
+```
+
+瀏覽器整個流程（後台＋大螢幕）要另外安裝 Playwright，並用密碼模式啟動伺服器（不要開 `OPEN_ADMIN`，測試會先檢查後台要登入）：
+
+```bash
+npm i -D playwright && npx playwright install chromium
+NODE_ENV=development ADMIN_PASSWORD=local-test-pass node src/server.js   # 另開一個終端機視窗執行
+node e2e/live-flow.mjs      # 後台＋大螢幕整個流程
+node e2e/shots.mjs          # 六種螢幕尺寸截圖，輸出到 e2e/out/
 ```
 
 ## 環境變數
@@ -32,8 +39,8 @@ node e2e/shots.mjs          # 六種螢幕尺寸截圖，輸出到 e2e/out/（e2
 ## 部署到自己的主機
 
 1. 準備一台裝好 Node.js 22.13 以上的主機，把 `src/`、`public/`、`package.json` 放上去。
-2. 照 `.env.example` 建好環境變數檔（權限設成只有自己能讀），至少填 `SESSION_SECRET` 和一種登入方式。
-3. 用 systemd、pm2 或任何你習慣的方式常駐執行 `node src/server.js`。服務預設只綁 `127.0.0.1:8140`。
+2. 把 `.env.example` 複製成 `.env`（權限設成只有自己能讀），至少填 `SESSION_SECRET` 和一種登入方式。`DB_PATH` 所在的資料夾要讓執行服務的帳號可以寫入。
+3. 用 systemd、pm2 或任何你習慣的方式常駐執行 `node --env-file=.env src/server.js`（程式不會自己讀 `.env`，一定要加 `--env-file`；用 systemd 的話也可以改用 `EnvironmentFile=`）。服務預設只綁 `127.0.0.1:8140`。
 4. 前面放 Caddy 或 Nginx 做 HTTPS 反向代理，並把 `TRUST_PROXY` 設成 `1`。
 5. 驗收：`/api/health` 回 200；登入後台實際開一顆、撤回、整場清空各試一次。
 
@@ -47,4 +54,4 @@ node e2e/shots.mjs          # 六種螢幕尺寸截圖，輸出到 e2e/out/（e2
 
 ## 授權
 
-MIT，隨你使用、修改、商用，保留著作權聲明即可。3D 繪圖用的 three.js（`public/vendor/`）也是 MIT 授權。
+MIT（見 `LICENSE`），隨你使用、修改、商用，保留著作權聲明即可。`public/vendor/` 裡的第三方程式與授權見 `public/vendor/THIRD_PARTY_NOTICES.md`。
