@@ -13,6 +13,14 @@
 NODE_ENV=development OPEN_ADMIN=1 node src/server.js
 ```
 
+Windows 用 PowerShell（在資料夾空白處按住 Shift 點右鍵 →「在這裡開啟 PowerShell」或「在終端機中開啟」）：
+
+```powershell
+$env:NODE_ENV="development"; $env:OPEN_ADMIN="1"; node src/server.js
+```
+
+Mac、Windows、Linux 都能跑。啟動時如果看到一行 SQLite 的 ExperimentalWarning，是 Node.js 內建資料庫的提示，不影響使用。
+
 `OPEN_ADMIN=1` 是本機測試用的後台免登入，只有同時設 `NODE_ENV=development` 才能啟動，否則服務會拒絕啟動。
 
 打開 `http://127.0.0.1:8140/screen` 與 `http://127.0.0.1:8140/admin`。
@@ -35,10 +43,16 @@ NODE_ENV=development OPEN_ADMIN=1 node src/server.js
 NODE_ENV=development HOST=0.0.0.0 ADMIN_PASSWORD=換成你的密碼 node src/server.js
 ```
 
+Windows（PowerShell）：
+
+```powershell
+$env:NODE_ENV="development"; $env:HOST="0.0.0.0"; $env:ADMIN_PASSWORD="換成你的密碼"; node src/server.js
+```
+
 1. 這台的瀏覽器開 `http://127.0.0.1:8140/screen`。
 2. 查這台在區網的 IP（Mac：系統設定 → Wi-Fi 或網路 → 詳細資訊；Windows：`ipconfig`），例如 `192.168.0.20`。
 3. 控台那台的瀏覽器開 `http://192.168.0.20:8140/admin`，輸入密碼登入。
-4. 第一次執行時電腦可能跳出「允許接收連線」，要按允許。
+4. 第一次執行時電腦可能跳出「允許接收連線」（Windows 是防火牆詢問 Node.js），要按允許；Windows 選「私人網路」就好。
 
 注意：
 

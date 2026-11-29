@@ -3,7 +3,7 @@ import http from 'node:http';
 import { randomInt, createHash, randomBytes } from 'node:crypto';
 import { readFile, mkdir } from 'node:fs/promises';
 import { crc32 } from 'node:zlib';
-import { dirname, extname, join, normalize, resolve } from 'node:path';
+import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { configure, draw, undo, switchToRandom, remaining, nextScripted, publicView, GameError } from './game.js';
 import { openStore } from './store.js';
@@ -179,7 +179,7 @@ export function createApp({ config, store, now = Date.now, mono = () => performa
 
   async function staticFile(req, res, rel) {
     const file = normalize(join(PUBLIC_DIR, rel));
-    if (!file.startsWith(PUBLIC_DIR + '/') || !TYPES[extname(file)]) throw new HttpError(404, 'not_found');
+    if (!file.startsWith(PUBLIC_DIR + sep) || !TYPES[extname(file)]) throw new HttpError(404, 'not_found'); // sep：Windows 是反斜線，Mac／Linux 是 /
     // 後台頁面不管用什麼路徑繞（//admin.html、a/../admin.html），沒登入都不給
     if (file === join(PUBLIC_DIR, 'admin.html') && !sessionOf(req)) return redirect(res, config.ssoEnabled ? '/sso/start' : '/login');
     let data;
